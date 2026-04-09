@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A.I. Marketer Toolkit</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cyan:#00C6FE;--cyan-dim:rgba(0,198,254,0.12);--cyan-glow:rgba(0,198,254,0.35);--black:#07090C;--card:#0C1116;--card2:#111820;--border:rgba(0,198,254,0.2);--text:#E6F4FF;--muted:#5A7A90;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px 60px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-160px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(0,198,254,0.1) 0%,transparent 65%);pointer-events:none;}
+.grid-bg{position:absolute;inset:0;pointer-events:none;opacity:0.04;background-image:linear-gradient(var(--cyan) 1px,transparent 1px),linear-gradient(90deg,var(--cyan) 1px,transparent 1px);background-size:60px 60px;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,10vw,120px);line-height:0.9;color:#fff;letter-spacing:0.02em;margin-bottom:28px;}
+.hero h1 span{color:var(--cyan);}
+.hero-sub{max-width:620px;font-size:19px;color:var(--muted);margin:0 auto 56px;line-height:1.7;}
+.scroll-cta{font-size:12px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px;}
+.arrow-down{width:24px;height:24px;border-right:2px solid var(--cyan);border-bottom:2px solid var(--cyan);transform:rotate(45deg);animation:bounce 1.6s infinite;}
+@keyframes bounce{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(6px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.25}}
+
+/* SECTION */
+.section{max-width:900px;margin:0 auto;padding:80px 24px;}
+.section-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,6vw,64px);line-height:1;color:#fff;margin-bottom:8px;}
+.section-title span{color:var(--cyan);}
+.ready-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(0,198,254,0.1);border:1px solid var(--border);border-radius:100px;padding:4px 14px;font-size:12px;color:var(--cyan);font-family:'JetBrains Mono',monospace;margin-bottom:32px;}
+.ready-pill::before{content:'✓ ';}
+.divider{height:1px;background:var(--border);margin:0 auto;max-width:900px;}
+
+/* BUTTONS */
+.link-btn{display:block;width:100%;background:var(--cyan);color:#000;font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;padding:16px;text-align:center;text-decoration:none;border-top:1px solid var(--border);letter-spacing:0.04em;transition:opacity .2s;}
+.link-btn:hover{opacity:.85;}
+.outline-btn{display:block;margin:0 24px 24px;background:transparent;color:var(--cyan);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:0.04em;transition:background .2s,color .2s;}
+.outline-btn:hover{background:var(--cyan);color:#000;}
+
+/* 1 — CHAT */
+.chat-window{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.chat-header{background:var(--card2);border-bottom:1px solid var(--border);padding:16px 24px;display:flex;align-items:center;gap:12px;}
+.chat-avatar{width:38px;height:38px;border-radius:50%;background:var(--cyan);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#000;flex-shrink:0;}
+.chat-name{font-weight:600;font-size:15px;}
+.chat-status{font-size:12px;color:var(--cyan);display:flex;align-items:center;gap:5px;}
+.chat-status::before{content:'';width:6px;height:6px;background:var(--cyan);border-radius:50%;box-shadow:0 0 6px var(--cyan);}
+.chat-body{padding:28px 24px;display:flex;flex-direction:column;gap:16px;}
+.msg{display:flex;gap:10px;max-width:80%;}
+.msg.ai{align-self:flex-start;}
+.msg.user{align-self:flex-end;flex-direction:row-reverse;}
+.msg-av{width:32px;height:32px;border-radius:50%;background:var(--cyan);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#000;}
+.msg-bubble{padding:12px 16px;border-radius:12px;font-size:14px;line-height:1.55;}
+.msg.ai .msg-bubble{background:var(--card2);border:1px solid var(--border);}
+.msg.user .msg-bubble{background:var(--cyan);color:#000;font-weight:500;}
+
+/* 2 — DECK SLIDER */
+.deck-preview{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.deck-header{background:var(--card2);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;gap:8px;}
+.deck-slider-wrap{position:relative;overflow:hidden;padding:28px 24px;}
+.deck-slides{display:flex;gap:0;transition:transform .4s ease;}
+.deck-slide{min-width:100%;aspect-ratio:16/9;background:var(--card2);border:1px solid var(--border);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center;position:relative;overflow:hidden;flex-shrink:0;}
+.deck-slide::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,198,254,0.06) 0%,transparent 55%);}
+.deck-slide-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);opacity:.5;margin-bottom:12px;letter-spacing:0.1em;}
+.deck-slide-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,4vw,48px);color:#fff;line-height:1.1;}
+.deck-slide-title span{color:var(--cyan);}
+.deck-controls{display:flex;align-items:center;justify-content:center;gap:16px;padding-bottom:8px;}
+.deck-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--card2);color:var(--cyan);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s;}
+.deck-btn:hover{background:var(--cyan);color:#000;}
+.deck-dots{display:flex;gap:6px;}
+.deck-dot{width:7px;height:7px;border-radius:50%;background:var(--border);transition:background .2s;}
+.deck-dot.active{background:var(--cyan);}
+
+/* 3 — WEBSITE */
+.site-frame{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.browser-bar{background:var(--card2);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;gap:12px;}
+.browser-dots{display:flex;gap:6px;}
+.browser-dots span{width:11px;height:11px;border-radius:50%;}
+.url-bar{flex:1;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:6px;padding:5px 12px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;}
+.url-bar span{color:var(--cyan);}
+.site-hero-mock{padding:48px 32px;background:linear-gradient(135deg,#080C10 0%,#0A1520 100%);text-align:center;position:relative;overflow:hidden;}
+.site-hero-mock::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(0,198,254,0.07) 0%,transparent 65%);}
+.site-tag{display:inline-block;background:var(--cyan-dim);border:1px solid var(--border);border-radius:100px;padding:4px 14px;font-size:11px;color:var(--cyan);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;}
+.site-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,5vw,56px);color:#fff;line-height:1;margin-bottom:12px;}
+.site-h1 span{color:var(--cyan);}
+.site-sub{font-size:14px;color:var(--muted);max-width:400px;margin:0 auto 24px;line-height:1.6;}
+.site-cta{display:inline-block;background:var(--cyan);color:#000;font-weight:700;font-size:14px;padding:12px 28px;border-radius:8px;text-decoration:none;}
+.site-features{display:flex;justify-content:center;gap:32px;padding:24px 32px;border-top:1px solid var(--border);flex-wrap:wrap;}
+.site-feat{text-align:center;}
+.site-feat-num{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--cyan);}
+.site-feat-label{font-size:11px;color:var(--muted);}
+
+/* 4 — CALENDAR */
+.calendar-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.cal-header{background:var(--card2);border-bottom:1px solid var(--border);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;}
+.cal-title{font-weight:600;font-size:15px;}
+.cal-month{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:16px 16px 0;}
+.cal-day-label{text-align:center;font-size:10px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;padding:4px 0 8px;}
+.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:13px;border-radius:8px;cursor:pointer;transition:background .15s;}
+.cal-day:hover{background:var(--cyan-dim);}
+.cal-day.today{background:var(--cyan);color:#000;font-weight:700;}
+.cal-day.available{color:var(--cyan);}
+.cal-day.booked{color:var(--muted);text-decoration:line-through;}
+.time-slots{display:flex;gap:8px;flex-wrap:wrap;padding:14px 16px 20px;}
+.time-slot{padding:8px 14px;border-radius:8px;border:1px solid var(--border);font-size:13px;cursor:pointer;transition:all .15s;}
+.time-slot:hover,.time-slot.sel{background:var(--cyan);color:#000;font-weight:600;border-color:var(--cyan);}
+
+/* 5 — SCANNER */
+.scanner-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.scanner-header{background:var(--card2);border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;gap:10px;}
+.scanner-body{padding:24px;}
+.scanner-search{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+.scanner-search-text{font-size:14px;color:var(--muted);flex:1;}
+.scan-btn{background:var(--cyan);color:#000;font-weight:700;font-size:12px;padding:6px 14px;border-radius:6px;cursor:pointer;}
+.biz-list{display:flex;flex-direction:column;gap:10px;}
+.biz-item{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:12px;}
+.biz-icon{width:36px;height:36px;border-radius:8px;background:var(--cyan-dim);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.biz-info{flex:1;}
+.biz-name{font-size:14px;font-weight:600;}
+.biz-addr{font-size:11px;color:var(--muted);}
+.biz-status{font-size:11px;font-family:'JetBrains Mono',monospace;padding:4px 10px;border-radius:100px;}
+.no-ai{background:rgba(255,80,80,0.12);color:#FF6060;border:1px solid rgba(255,80,80,0.3);}
+.partial{background:rgba(255,170,0,0.12);color:#FFAA00;border:1px solid rgba(255,170,0,0.3);}
+.scanner-link{display:block;margin-top:18px;background:var(--cyan);color:#000;font-weight:700;font-size:14px;padding:14px;border-radius:10px;text-align:center;text-decoration:none;transition:opacity .2s;}
+.scanner-link:hover{opacity:.85;}
+
+/* 6 — PLAN */
+.plan-steps{display:flex;flex-direction:column;gap:0;}
+.plan-step{display:flex;gap:20px;position:relative;}
+.plan-step:not(:last-child) .pl{position:absolute;left:23px;top:48px;width:2px;bottom:0;background:linear-gradient(to bottom,var(--cyan),var(--border));}
+.plan-num{width:46px;height:46px;border-radius:50%;background:var(--cyan);color:#000;font-family:'Bebas Neue',sans-serif;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px var(--cyan-glow);flex-shrink:0;z-index:1;}
+.plan-content{padding:10px 0 40px;}
+.plan-day-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;}
+.plan-title{font-size:17px;font-weight:700;margin-bottom:4px;}
+.plan-desc{font-size:14px;color:var(--muted);line-height:1.5;}
+
+/* 7 — SCRIPTS */
+.tabs{display:flex;gap:2px;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:4px;margin-bottom:20px;width:fit-content;}
+.tab{padding:8px 20px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;color:var(--muted);}
+.tab.active{background:var(--cyan);color:#000;font-weight:700;}
+.script-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;display:none;}
+.script-box.active{display:block;}
+.script-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;}
+.script-text{font-size:15px;line-height:1.7;}
+.hl{color:var(--cyan);font-weight:600;}
+
+/* 8 — CALC (styled like screenshot) */
+.calc-card{background:#0A0D12;border:1px solid rgba(255,255,255,0.08);border-radius:20px;overflow:hidden;}
+.calc-card-header{padding:24px 32px 0;display:flex;align-items:center;justify-content:space-between;}
+.calc-header-left{display:flex;align-items:center;gap:14px;}
+.calc-icon{width:48px;height:48px;border-radius:12px;background:rgba(0,198,254,0.12);display:flex;align-items:center;justify-content:center;font-size:22px;}
+.calc-header-title{font-size:20px;font-weight:700;}
+.calc-ready-badge{background:rgba(0,198,254,0.15);border:1px solid rgba(0,198,254,0.4);border-radius:100px;padding:6px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);letter-spacing:0.08em;}
+.calc-divider{height:1px;background:rgba(255,255,255,0.06);margin:20px 0;}
+.calc-rows{padding:0 32px;}
+.calc-row{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.calc-row:last-child{border-bottom:none;}
+.calc-row-label{font-size:15px;color:rgba(255,255,255,0.5);}
+.calc-row-value{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:500;}
+.calc-row-value.cyan{color:var(--cyan);}
+.calc-row-value.white{color:#fff;}
+.calc-row-value.gold{color:#F5C518;}
+.calc-row-value.green{color:#00F5A0;font-size:28px;font-weight:700;}
+.calc-slider-wrap{padding:0 32px 8px;}
+.calc-slider-label{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.3);margin-bottom:6px;}
+input[type=range]{-webkit-appearance:none;width:100%;height:3px;background:rgba(255,255,255,0.1);border-radius:2px;outline:none;margin-bottom:16px;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan-glow);cursor:pointer;}
+.calc-first-year{padding:20px 32px 28px;border-top:1px solid rgba(255,255,255,0.06);}
+.calc-first-year-row{display:flex;align-items:center;justify-content:space-between;}
+.calc-first-year-label{font-size:16px;font-weight:700;color:#fff;}
+
+/* CTA SECTION */
+.cta-section{max-width:900px;margin:0 auto;padding:80px 24px;}
+.cta-card{background:linear-gradient(135deg,rgba(0,198,254,0.08) 0%,rgba(0,198,254,0.03) 100%);border:1px solid var(--border);border-radius:20px;padding:60px 40px;text-align:center;position:relative;overflow:hidden;}
+.cta-card::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(0,198,254,0.08) 0%,transparent 65%);}
+.cta-eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:16px;}
+.cta-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,72px);line-height:1;color:#fff;margin-bottom:16px;}
+.cta-title span{color:var(--cyan);}
+.cta-sub{font-size:17px;color:var(--muted);margin-bottom:36px;line-height:1.6;}
+.cta-btn{display:inline-block;background:var(--cyan);color:#000;font-family:'DM Sans',sans-serif;font-weight:700;font-size:17px;padding:18px 48px;border-radius:12px;text-decoration:none;letter-spacing:0.04em;box-shadow:0 0 40px var(--cyan-glow);transition:opacity .2s,transform .2s;}
+.cta-btn:hover{opacity:.9;transform:translateY(-2px);}
+
+footer{text-align:center;padding:40px 24px 60px;color:var(--muted);font-size:13px;}
+footer strong{color:var(--cyan);}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="grid-bg"></div>
+  <h1>YOUR A.I.<br><span>BUSINESS</span><br>TOOLKIT</h1>
+  <p class="hero-sub">You get paid to find outdated businesses and update them with simple A.I. tools. No coding. No tech skills. 100% remote. And clients pay you monthly — so your income stacks every single month.</p>
+  <div class="scroll-cta"><div>Scroll to see your tools</div><div class="arrow-down"></div></div>
+</section>
+
+<!-- 01 AI RECEPTIONIST -->
+<div class="section">
+  <div class="section-num">01 / 08</div>
+  <div class="section-title">A.I. <span>Receptionist</span> System</div>
+  <div class="ready-pill">Ready</div>
+  <div class="chat-window">
+    <div class="chat-header">
+      <div class="chat-avatar">S</div>
+      <div>
+        <div class="chat-name">Sarah (A.I. Receptionist)</div>
+        <div class="chat-status">Online — Answering Calls 24/7</div>
+      </div>
+      <div style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);">Voice A.I. Active</div>
+    </div>
+    <div class="chat-body">
+      <div class="msg ai"><div class="msg-av">S</div><div class="msg-bubble">Thank you for calling! How can I help you today?</div></div>
+      <div class="msg user"><div class="msg-bubble">I think I have a pest problem, something's in my walls</div></div>
+      <div class="msg ai"><div class="msg-av">S</div><div class="msg-bubble">I can get you scheduled for a free inspection. What day works best this week?</div></div>
+      <div class="msg user"><div class="msg-bubble">Thursday morning?</div></div>
+      <div class="msg ai"><div class="msg-av">S</div><div class="msg-bubble">Thursday 9 AM is open! I'll book that and text you a confirmation right now. 🎉</div></div>
+    </div>
+    <a href="https://app.gohighlevel.com/v2/location/5GCli0MfrEAgkYgJFcH4/ai-agents/voice-ai/69a23621addb45a1d1cf5551?mode=edit&tab=agent_details" target="_blank" class="link-btn">→ Open A.I. Receptionist in HighLevel</a>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- 02 SALES DECK -->
+<div class="section">
+  <div class="section-num">02 / 08</div>
+  <div class="section-title">Sales <span>Presentation</span> Deck</div>
+  <div class="ready-pill">Ready</div>
+  <div class="deck-preview">
+    <div class="deck-header">
+      <span style="width:10px;height:10px;border-radius:50%;background:#FF5F57;display:inline-block;"></span>
+      <span style="width:10px;height:10px;border-radius:50%;background:#FEBC2E;display:inline-block;"></span>
+      <span style="width:10px;height:10px;border-radius:50%;background:#28C840;display:inline-block;"></span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-left:8px;">canva.link/i15n2rvah0bdyw7</span>
+    </div>
+    <div class="deck-slider-wrap">
+      <div class="deck-slides" id="deckSlides">
+        <div class="deck-slide"><div class="deck-slide-num">SLIDE 01 / 05</div><div class="deck-slide-title">Your Business Is<br><span>Losing Money</span></div></div>
+        <div class="deck-slide"><div class="deck-slide-num">SLIDE 02 / 05</div><div class="deck-slide-title">The Problem:<br><span>Missed Calls</span></div></div>
+        <div class="deck-slide"><div class="deck-slide-num">SLIDE 03 / 05</div><div class="deck-slide-title">A.I. Answers<br><span>Every Call 24/7</span></div></div>
+        <div class="deck-slide"><div class="deck-slide-num">SLIDE 04 / 05</div><div class="deck-slide-title">Real Results,<br><span>Real Clients</span></div></div>
+        <div class="deck-slide"><div class="deck-slide-num">SLIDE 05 / 05</div><div class="deck-slide-title">Let's Get<br><span>You Started</span></div></div>
+      </div>
+      <div class="deck-controls">
+        <button class="deck-btn" onclick="slideNav(-1)">‹</button>
+        <div class="deck-dots" id="deckDots"></div>
+        <button class="deck-btn" onclick="slideNav(1)">›</button>
+      </div>
+    </div>
+    <a href="https://canva.link/i15n2rvah0bdyw7" target="_blank" class="outline-btn">→ Open Full Presentation in Canva</a>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- 03 WEBSITE -->
+<div class="section">
+  <div class="section-num">03 / 08</div>
+  <div class="section-title">Pre-Built <span>Business</span> Website</div>
+  <div class="ready-pill">Ready</div>
+  <div class="site-frame">
+    <div class="browser-bar">
+      <div class="browser-dots">
+        <span style="background:#FF5F57;"></span>
+        <span style="background:#FEBC2E;"></span>
+        <span style="background:#28C840;"></span>
+      </div>
+      <div class="url-bar">🔒 <span>yourname-ai.com</span></div>
+    </div>
+    <div class="site-hero-mock">
+      <div class="site-tag">A.I. Marketing Agency</div>
+      <div class="site-h1">I Help Local Businesses<br>Get More Customers With <span>A.I.</span></div>
+      <p class="site-sub">Automated call answering, appointment booking, and lead follow-up — running 24/7 without lifting a finger.</p>
+      <a href="#" class="site-cta">Book A Free Demo →</a>
+    </div>
+    <div class="site-features">
+      <div class="site-feat"><div class="site-feat-num">24/7</div><div class="site-feat-label">A.I. Coverage</div></div>
+      <div class="site-feat"><div class="site-feat-num">$97/mo</div><div class="site-feat-label">Per Client</div></div>
+      <div class="site-feat"><div class="site-feat-num">0</div><div class="site-feat-label">Missed Calls</div></div>
+    </div>
+    <a href="https://app.gohighlevel.com/v2/preview/mC3cuB3DIG05J7x3oN9e?notrack=true" target="_blank" class="outline-btn">→ Preview Full Website</a>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- 04 BOOKING -->
+<div class="section">
+  <div class="section-num">04 / 08</div>
+  <div class="section-title">Booking &amp; <span>Calendar</span> System</div>
+  <div class="ready-pill">Ready</div>
+  <div class="calendar-card">
+    <div class="cal-header">
+      <div class="cal-title">📅 Book a Demo Call</div>
+      <div class="cal-month" id="calMonth"></div>
+    </div>
+    <div class="cal-grid" id="calGrid">
+      <div class="cal-day-label">Sun</div><div class="cal-day-label">Mon</div><div class="cal-day-label">Tue</div>
+      <div class="cal-day-label">Wed</div><div class="cal-day-label">Thu</div><div class="cal-day-label">Fri</div><div class="cal-day-label">Sat</div>
+    </div>
+    <div class="time-slots" id="timeSlots"></div>
+    <a href="https://api.followupgeneius.com/widget/bookings/mycalendarlinkbgim" target="_blank" class="link-btn">→ Book Your Demo Call</a>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- 05 SCANNER -->
+<div class="section">
+  <div class="section-num">05 / 08</div>
+  <div class="section-title">A.I. Business <span>Scanner</span> Tool</div>
+  <div class="ready-pill">Ready</div>
+  <div class="scanner-card">
+    <div class="scanner-header">
+      <span style="font-size:18px;">🔍</span>
+      <span style="font-weight:600;font-size:15px;">Business A.I. Gap Scanner</span>
+      <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);">2,413 businesses found</span>
+    </div>
+    <div class="scanner-body">
+      <div class="scanner-search">
+        <span style="font-size:16px;">📍</span>
+        <span class="scanner-search-text">San Diego, CA — Local Businesses</span>
+        <div class="scan-btn">SCAN NOW</div>
+      </div>
+      <div class="biz-list">
+        <div class="biz-item"><div class="biz-icon">🦷</div><div class="biz-info"><div class="biz-name">Bright Smile Dental</div><div class="biz-addr">4th Ave, San Diego, CA</div></div><div class="biz-status no-ai">No A.I.</div></div>
+        <div class="biz-item"><div class="biz-icon">🍕</div><div class="biz-info"><div class="biz-name">Mario's Pizza Co.</div><div class="biz-addr">Mission Hills, San Diego, CA</div></div><div class="biz-status no-ai">No A.I.</div></div>
+        <div class="biz-item"><div class="biz-icon">🔧</div><div class="biz-info"><div class="biz-name">Pacific Plumbing Services</div><div class="biz-addr">North Park, San Diego, CA</div></div><div class="biz-status partial">Partial</div></div>
+        <div class="biz-item"><div class="biz-icon">💆</div><div class="biz-info"><div class="biz-name">Radiant Skin Dermatology</div><div class="biz-addr">La Jolla, San Diego, CA</div></div><div class="biz-status no-ai">No A.I.</div></div>
+      </div>
+      <a href="https://www.learnaiwithbilly.com/" target="_blank" class="scanner-link">→ Open A.I. Business Scanner</a>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- 06 LAUNCH PLAN -->
+<div class="section">
+  <div class="section-num">06 / 08</div>
+  <div class="section-title">10-Day <span>Launch</span> Plan</div>
+  <div class="ready-pill">Ready</div>
+  <div class="plan-steps">
+    <div class="plan-step"><div class="pl"></div><div class="plan-num">1</div><div class="plan-content"><div class="plan-day-label">Day 1–2</div><div class="plan-title">Set up your tools &amp; website</div><div class="plan-desc">Get HighLevel running and launch your A.I. business site. Everything is pre-built — just plug in your name and go.</div></div></div>
+    <div class="plan-step"><div class="pl"></div><div class="plan-num">2</div><div class="plan-content"><div class="plan-day-label">Day 3–4</div><div class="plan-title">Find your first 10 prospects</div><div class="plan-desc">Use the A.I. Business Scanner to identify local businesses with no A.I. tools. You'll have a full prospect list in hours.</div></div></div>
+    <div class="plan-step"><div class="pl"></div><div class="plan-num">3</div><div class="plan-content"><div class="plan-day-label">Day 5–7</div><div class="plan-title">Send outreach &amp; book demos</div><div class="plan-desc">Use the ready-made scripts to reach out via text, email, or DM. Get business owners on a quick Zoom call.</div></div></div>
+    <div class="plan-step"><div class="pl"></div><div class="plan-num">4</div><div class="plan-content"><div class="plan-day-label">Day 8–9</div><div class="plan-title">Demo &amp; close your first client</div><div class="plan-desc">Show them the A.I. in action using the sales deck. Then simply ask: "Do you want this for your business?"</div></div></div>
+    <div class="plan-step"><div class="plan-num" style="background:linear-gradient(135deg,var(--cyan),#00F0FF);">5</div><div class="plan-content"><div class="plan-day-label">Day 10</div><div class="plan-title">Deliver &amp; collect $2,000+ 🎉</div><div class="plan-desc">Set up their A.I. receptionist and automations. Get paid. Then repeat — every new client stacks your monthly income.</div></div></div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- 07 SCRIPTS -->
+<div class="section">
+  <div class="section-num">07 / 08</div>
+  <div class="section-title">Client <span>Outreach</span> Scripts</div>
+  <div class="ready-pill">Ready</div>
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('text',this)">📱 Text</div>
+    <div class="tab" onclick="switchTab('email',this)">✉️ Email</div>
+    <div class="tab" onclick="switchTab('dm',this)">💬 DM</div>
+  </div>
+  <div id="s-text" class="script-box active">
+    <div class="script-label">Ready-to-send text message</div>
+    <div class="script-text">Hey <span class="hl">[Name]</span>! I built something for <span class="hl">[their business]</span> — it answers calls 24/7 and books appointments automatically. Got 10 min for a quick Zoom so I can show you? 🤖</div>
+  </div>
+  <div id="s-email" class="script-box">
+    <div class="script-label">Subject: Quick question about [Business Name]</div>
+    <div class="script-text">Hi <span class="hl">[Name]</span>,<br><br>I was looking at <span class="hl">[Business Name]</span> and noticed you might be missing calls after hours — which means missed revenue every single week.<br><br>I built an A.I. receptionist that answers calls 24/7, books appointments automatically, and never takes a day off. I'd love to show you a quick 10-minute demo.<br><br>Would this week work for a quick Zoom? 🤖</div>
+  </div>
+  <div id="s-dm" class="script-box">
+    <div class="script-label">Instagram / Facebook DM</div>
+    <div class="script-text">Hey <span class="hl">[Name]</span>! 👋 Love what you're doing with <span class="hl">[Business Name]</span>.<br><br>Random question — are you currently answering calls after hours? I built something that handles that automatically with A.I. Thought it might be perfect for you. Mind if I show you real quick?</div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- 08 REVENUE CALC -->
+<div class="section">
+  <div class="section-num">08 / 08</div>
+  <div class="section-title">Revenue <span>Calculator</span></div>
+
+  <div class="calc-card">
+    <div class="calc-card-header">
+      <div class="calc-header-left">
+        <div class="calc-icon">💰</div>
+        <div class="calc-header-title">Revenue Calculator</div>
+      </div>
+      <div class="calc-ready-badge">✓ READY</div>
+    </div>
+    <div style="padding:0 32px;"><div class="calc-divider"></div></div>
+
+    <!-- Sliders -->
+    <div class="calc-slider-wrap">
+      <div style="margin-bottom:4px;font-size:13px;color:rgba(255,255,255,0.4);">Setup fee per client</div>
+      <div class="calc-slider-label"><span>$0</span><span>$5,000</span></div>
+      <input type="range" min="0" max="5000" step="100" value="2000" id="setupFee" oninput="calcRevenue()">
+
+      <div style="margin-bottom:4px;font-size:13px;color:rgba(255,255,255,0.4);">Monthly recurring per client</div>
+      <div class="calc-slider-label"><span>$0</span><span>$5,000</span></div>
+      <input type="range" min="0" max="5000" step="50" value="497" id="recurFee" oninput="calcRevenue()">
+
+      <div style="margin-bottom:4px;font-size:13px;color:rgba(255,255,255,0.4);">Clients needed for goal</div>
+      <div class="calc-slider-label"><span>1</span><span>100</span></div>
+      <input type="range" min="1" max="100" step="1" value="26" id="clientCount" oninput="calcRevenue()">
+    </div>
+
+    <!-- Result rows -->
+    <div class="calc-rows">
+      <div class="calc-row">
+        <div class="calc-row-label">Setup fee per client</div>
+        <div class="calc-row-value cyan" id="r-setup">$2,000</div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-row-label">Monthly recurring per client</div>
+        <div class="calc-row-value cyan" id="r-recur">$497</div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-row-label">Clients needed for goal</div>
+        <div class="calc-row-value white" id="r-clients">26</div>
+      </div>
+      <div class="calc-divider" style="margin:0;"></div>
+      <div class="calc-row">
+        <div class="calc-row-label">Total setup revenue</div>
+        <div class="calc-row-value gold" id="r-totalsetup">$52,000</div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-row-label">Monthly recurring</div>
+        <div class="calc-row-value gold" id="r-monthly">$12,922</div>
+      </div>
+    </div>
+
+    <div class="calc-first-year">
+      <div class="calc-divider" style="margin-bottom:20px;"></div>
+      <div class="calc-first-year-row">
+        <div class="calc-first-year-label">First year income</div>
+        <div class="calc-row-value green" id="r-year">$207,064</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA / QUIZ -->
+<div class="cta-section">
+  <div class="cta-card">
+    <div class="cta-eyebrow">Take The Quiz</div>
+    <div class="cta-title">Find What A.I. Business<br>Is <span>Right For You</span></div>
+    <p class="cta-sub">Answer a few quick questions and we'll match you with the perfect A.I. business model to launch first.</p>
+    <a href="https://www.learnaiwithbilly.com/quiz" target="_blank" class="cta-btn">Find My A.I. Business →</a>
+  </div>
+</div>
+
+<footer>Built for <strong>Billy Gene Is Marketing</strong> — Accelerator 2.0 &nbsp;|&nbsp; A.I. Funnels Program</footer>
+
+<script>
+// CALENDAR
+(function(){
+  const now=new Date(),y=now.getFullYear(),m=now.getMonth();
+  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('calMonth').textContent=months[m]+' '+y;
+  const firstDay=new Date(y,m,1).getDay(),daysInMonth=new Date(y,m+1,0).getDate(),today=now.getDate();
+  const grid=document.getElementById('calGrid'),booked=[3,7,12,18,22,25];
+  for(let i=0;i<firstDay;i++){const d=document.createElement('div');d.className='cal-day';d.style.opacity='0';grid.appendChild(d);}
+  for(let i=1;i<=daysInMonth;i++){
+    const d=document.createElement('div');d.className='cal-day';
+    if(i===today)d.classList.add('today');
+    else if(booked.includes(i))d.classList.add('booked');
+    else if(i>today)d.classList.add('available');
+    d.textContent=i;grid.appendChild(d);
+  }
+  const times=['9:00 AM','10:00 AM','11:00 AM','1:00 PM','2:00 PM','3:00 PM'],ts=document.getElementById('timeSlots');
+  times.forEach((t,i)=>{
+    const el=document.createElement('div');el.className='time-slot'+(i===1?' sel':'');el.textContent=t;
+    el.onclick=function(){document.querySelectorAll('.time-slot').forEach(s=>s.classList.remove('sel'));this.classList.add('sel');};
+    ts.appendChild(el);
+  });
+})();
+
+// DECK SLIDER
+let curSlide=0;
+const totalSlides=5;
+const dotsEl=document.getElementById('deckDots');
+for(let i=0;i<totalSlides;i++){
+  const d=document.createElement('div');
+  d.className='deck-dot'+(i===0?' active':'');
+  d.onclick=(function(idx){return function(){goSlide(idx);};})(i);
+  dotsEl.appendChild(d);
+}
+function goSlide(n){
+  curSlide=(n+totalSlides)%totalSlides;
+  document.getElementById('deckSlides').style.transform='translateX(-'+curSlide+'00%)';
+  document.querySelectorAll('.deck-dot').forEach((d,i)=>d.classList.toggle('active',i===curSlide));
+}
+function slideNav(dir){goSlide(curSlide+dir);}
+
+// SCRIPT TABS
+function switchTab(name,el){
+  document.querySelectorAll('.script-box').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('s-'+name).classList.add('active');
+  el.classList.add('active');
+}
+
+// CALC
+function fmt(n){return '$'+Math.round(n).toLocaleString();}
+function calcRevenue(){
+  const setup=+document.getElementById('setupFee').value;
+  const recur=+document.getElementById('recurFee').value;
+  const clients=+document.getElementById('clientCount').value;
+  document.getElementById('r-setup').textContent=fmt(setup);
+  document.getElementById('r-recur').textContent=fmt(recur);
+  document.getElementById('r-clients').textContent=clients;
+  document.getElementById('r-totalsetup').textContent=fmt(setup*clients);
+  document.getElementById('r-monthly').textContent=fmt(recur*clients);
+  document.getElementById('r-year').textContent=fmt((setup*clients)+(recur*clients*12));
+}
+calcRevenue();
+</script>
+</body>
+</html>
